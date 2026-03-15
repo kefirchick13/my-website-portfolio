@@ -1,0 +1,125 @@
+.topNav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 1.25rem;
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+
+  @media (min-width: 768px) {
+    padding: 1rem 1.5rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+}
+
+.topNavName {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+
+  &:hover {
+    color: #70ff00;
+  }
+}
+
+.topNavLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  order: 3;
+  width: 100%;
+
+  @media (min-width: 640px) {
+    order: 0;
+    flex: 1;
+    width: auto;
+    gap: 1rem 1.5rem;
+    justify-content: center;
+  }
+}
+
+.topNavLink {
+  font-size: clamp(13px, 2vw, 14px);
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #70ff00;
+  }
+}
+
+.topNavLinkActive {
+  color: #70ff00;
+  font-weight: 600;
+}
+
+.topNavRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.topNavSocial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    color: #70ff00;
+  }
+
+  @media (max-width: 767px) {
+    span {
+      display: none;
+    }
+  }
+}
+
+.topNavContact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid #70ff00;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: rgba(112, 255, 0, 0.15);
+    border-color: #70ff00;
+  }
+}
+
+.topNavContactActive {
+  background: rgba(112, 255, 0, 0.15);
+  color: #70ff00;
+}

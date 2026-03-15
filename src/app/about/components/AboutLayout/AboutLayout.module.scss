@@ -1,0 +1,48 @@
+.macbookPro {
+  background: linear-gradient(
+    130deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(39, 39, 39, 1) 44%,
+    rgba(73, 73, 73, 1) 100%,
+    rgba(114, 114, 114, 1) 100%
+  );
+  min-height: 100vh;
+  min-width: 100%;
+  overflow-x: clip; 
+  position: relative;
+  width: 100%;
+  color: #ffffff;
+}
+
+.portfolioLayout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+
+  @media (min-width: 640px) {
+    padding: 1.25rem 1.5rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 48px 24px 3rem;
+  }
+}
+
+.portfolioMain {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;;
+
+  @media (min-width: 640px) {
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    gap: 32px;
+  }
+} 

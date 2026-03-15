@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## My Portfolio – Architecture Overview
 
-## Getting Started
+This is a personal portfolio built with **Next.js (App Router)** and **SCSS**.
 
-First, run the development server:
+### Routes / Pages
+
+- **`/`** – redirects to `/about`.
+- **`/about`** – единственная реальная страница с контентом. Внутри неё есть табы:
+  - `tab=about` – About me.
+  - `tab=skills` – Skills.
+  - `tab=projects` – Projects.
+  - `tab=contact` – Contact.
+
+Все разделы – это логические вкладки внутри `/about`, а не отдельные страницы.
+
+### UI Architecture (modules)
+
+- **Global layout**
+  - `src/app/layout.tsx` – root HTML/body layout, global fonts, base styles (`globals.css`).
+
+- **Portfolio shell**
+  - `src/components/PortfolioLayout/PortfolioLayout.tsx`
+    - Общий layout портфолио:
+      - Фон и контейнер (`.macbook-pro`).
+      - Грид (`.portfolio-layout`).
+      - Основная колонка (`.portfolio-main`).
+    - Стили компонента: `src/components/PortfolioLayout/PortfolioLayout.scss`.
+
+- **Navigation**
+  - `src/components/SideMenu/SideMenu.tsx`
+    - Client component (`"use client"`).
+    - Использует `next/link`, `usePathname`, `useSearchParams` для активного таба.
+    - Все пункты ведут на `/about` с разными `?tab=...`.
+    - Стили компонента: `src/components/SideMenu/SideMenu.scss`.
+
+- **Header**
+  - `src/components/Header/Header.tsx`
+    - Показывает приветствие, имя и описание роли.
+    - Используется внутри `PortfolioLayout`.
+    - Стили компонента: `src/components/Header/Header.scss`.
+
+- **Projects**
+  - `src/modules/projects/ProjectCard.tsx`
+    - Reusable card for a single project.
+    - Props: `id`, `title`, `description`, optional `link`.
+  - `src/modules/projects/ProjectsList.tsx`
+    - Local array of projects (can later be replaced with data fetching).
+    - Maps projects to `ProjectCard`.
+
+- **Contact**
+  - `src/modules/contact/ContactSection.tsx`
+    - Title, description and buttons for Email / GitHub / LinkedIn.
+
+- **Text sections**
+  - Route: `src/app/about/page.tsx`
+    - Рендерит разные секции (About, Skills, Projects, Contact) в зависимости от `searchParams.tab`.
+    - Подключает свои стили страницы: `about/about.scss`.
+
+### Styling & SCSS
+
+- **Global CSS**
+  - `src/app/globals.css`
+    - Базовые сбросы и типографика (от Next.js).
+
+- **Page-level SCSS**
+  - `src/app/about/about.scss`
+    - Стили, специфичные для страницы `/about`:
+      - Контентные блоки: `.portfolio-section*`, `.projects*`, `.project-card*`, `.contact*`.
+    - Импортируется только в `src/app/about/page.tsx`.
+
+### How to run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
