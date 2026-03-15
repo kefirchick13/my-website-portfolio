@@ -50,13 +50,13 @@ export default function AboutPage() {
           </div>
           <div className={styles.aboutHeroAvatarWrap}>
             <div className={`${styles.aboutHeroAvatarOrb} ${styles.aboutHeroAvatarOrb1}`} aria-hidden>
-              <img src="/assets/icons/react.svg" alt="" width={24} height={24} />
+              <Image src="/assets/icons/react.svg" alt="" width={24} height={24} />
             </div>
             <div className={`${styles.aboutHeroAvatarOrb} ${styles.aboutHeroAvatarOrb2}`} aria-hidden>
-              <img src="/assets/icons/nodedotjs.svg" alt="" width={24} height={24} />
+              <Image src="/assets/icons/nodedotjs.svg" alt="" width={24} height={24} />
             </div>
             <div className={`${styles.aboutHeroAvatarOrb} ${styles.aboutHeroAvatarOrb3}`} aria-hidden>
-              <img src="/assets/icons/typescript.svg" alt="" width={24} height={24} />
+              <Image src="/assets/icons/typescript.svg" alt="" width={24} height={24} />
             </div>
             <div className={styles.aboutHeroAvatar}>
               <Image
@@ -151,8 +151,7 @@ export default function AboutPage() {
               className={styles.skillsIcon}
               title={icon.replace("dotjs", ".js").replace("dot", ".")}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={`/assets/icons/${icon}.svg`}
                 alt=""
                 width={56}

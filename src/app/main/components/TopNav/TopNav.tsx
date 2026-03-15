@@ -33,11 +33,11 @@ export function TopNav() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<SectionId>(getInitialSection);
 
-  const isOnAbout = pathname === "/about" || pathname === "/";
-  const baseHref = isOnAbout ? "" : "/about";
+  const isOnMain = pathname === "/main" || pathname === "/";
+  const baseHref = isOnMain ? "" : "/main";
 
   useEffect(() => {
-    if (!isOnAbout) return;
+    if (!isOnMain) return;
 
     const updateActiveSection = () => {
       let current: SectionId = sectionIds[0];
@@ -73,16 +73,16 @@ export function TopNav() {
       window.removeEventListener("resize", updateActiveSection);
       window.removeEventListener("hashchange", onHashChange);
     };
-  }, [isOnAbout]);
+  }, [isOnMain]);
 
   return (
     <header className={styles.topNav}>
-      <Link href={isOnAbout ? "/about" : "/"} className={styles.topNavName}>
+      <Link href={isOnMain ? "/main" : "/"} className={styles.topNavName}>
         SAVELIY IVANOV
       </Link>
       <nav className={styles.topNavLinks}>
         {navItems.map((item) => {
-          const isActive = isOnAbout && activeSection === item.hash as SectionId;
+          const isActive = isOnMain && activeSection === item.hash as SectionId;
           return (
             <Link
               key={item.hash}
