@@ -47,7 +47,7 @@ export function ProjectListItem({ project }: Props) {
 
   if (project.slug) {
     return (
-      <Link href={`/projects/${project.slug}`} className={styles.projectCardLinkWrap} data-custom-cursor>
+      <Link href={`/projects/${project.slug}`} className={styles.projectCardLinkWrap} data-custom-cursor prefetch={true}>
         {card}
       </Link>
     );
@@ -61,6 +61,7 @@ export function ProjectListItem({ project }: Props) {
         rel="noreferrer"
         className={styles.projectCardLinkWrap}
         data-custom-cursor
+        prefetch={true}
       >
         {card}
       </Link>
