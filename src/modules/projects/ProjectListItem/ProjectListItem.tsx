@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import type { Project } from "../data";
 import styles from "./ProjectListItem.module.scss";

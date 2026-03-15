@@ -1,4 +1,3 @@
-import React from "react";
 import { ProjectListItem } from "../ProjectListItem/ProjectListItem";
 import { projects } from "../data";
 import styles from "./ProjectsList.module.scss";
