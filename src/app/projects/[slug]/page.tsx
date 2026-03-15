@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import { PhotoGroupViewer } from "../../../ui";
 import { projects } from "../../../modules/projects/data";
 import styles from "./page.module.scss";
 
@@ -17,7 +17,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className={styles.projectPage}>
-      <Link href="/about#projects" className={styles.backLink}>
+      <Link href="/main#projects" className={styles.backLink}>
         ← Back to projects
       </Link>
 
@@ -25,23 +25,27 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.images.length > 0 && (
         <section className={styles.gallery}>
-          {project.images.map((src, i) => (
-            <div key={i} className={styles.galleryItem}>
-              <Image
-                src={src}
-                alt={`${project.title} — ${i + 1}`}
-                fill
-                sizes="(max-width: 720px) 100vw, 220px"
-                className={styles.galleryImage}
-              />
-            </div>
-          ))}
+          <PhotoGroupViewer
+            images={project.images}
+            altPrefix={project.title}
+            sizes="(max-width: 720px) 100vw, 420px"
+          />
         </section>
       )}
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>About the project</h2>
         <p className={styles.description}>{project.description}</p>
+        {project.websiteUrl && (
+          <a
+            href={project.websiteUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.websiteLink}
+          >
+            Visit website →
+          </a>
+        )}
       </section>
 
       {project.stack.length > 0 && (

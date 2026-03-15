@@ -40,6 +40,8 @@
   position: relative;
   width: 100%;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   min-height: 200px;
 
   @media (min-width: 480px) {
@@ -50,6 +52,13 @@
     min-height: 280px;
   }
 }
+.projectCardImageContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
 
 .projectCardImage {
   width: 100%;
@@ -59,10 +68,6 @@
 }
 
 .projectCardOverlay {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   background: rgba(76, 76, 76, 0.66);
   border-radius: 0 0 10px 12px;
   padding: 10px 14px;

@@ -1,0 +1,81 @@
+// Telegram-style photo group grid
+.root {
+  display: grid;
+  gap: 2px;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 420px;
+}
+
+.count1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.count2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.count3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "a b"
+    "a c";
+}
+
+.count4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.count5 {
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "a b c"
+    "a d e";
+}
+
+.count6Plus {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.count3 .cell:nth-child(1) { grid-area: a; }
+.count3 .cell:nth-child(2) { grid-area: b; }
+.count3 .cell:nth-child(3) { grid-area: c; }
+
+.count5 .cell:nth-child(1) { grid-area: a; }
+.count5 .cell:nth-child(2) { grid-area: b; }
+.count5 .cell:nth-child(3) { grid-area: c; }
+.count5 .cell:nth-child(4) { grid-area: d; }
+.count5 .cell:nth-child(5) { grid-area: e; }
+
+.img {
+  object-fit: cover;
+}
+
+.overflowBadge {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: #fff;
+  pointer-events: none;
+}

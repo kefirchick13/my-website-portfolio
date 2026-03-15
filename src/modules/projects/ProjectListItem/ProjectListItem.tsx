@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Project } from "../data";
 import styles from "./ProjectListItem.module.scss";
+import Image from "next/image";
 
 type Props = {
   project: Project;
@@ -12,12 +13,15 @@ export function ProjectListItem({ project }: Props) {
     <>
       {project.images.length > 0 ? (
         <div className={styles.projectCardImageWrap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <div className={styles.projectCardImageContainer}>
+          <Image
             src={project.images[0]}
             alt={project.title}
+            fill
+            sizes="width: 100%; height: 100%;"
             className={styles.projectCardImage}
           />
+          </div>
           <div className={styles.projectCardOverlay}>
             <span className={styles.projectCardTitleOverlay}>{project.title}</span>
           </div>

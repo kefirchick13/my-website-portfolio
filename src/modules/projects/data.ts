@@ -4,6 +4,7 @@ export type Project = {
   title: string;
   shortDescription: string;
   description: string;
+  websiteUrl?: string;
   stack: string[];
   tasks: string[];
   images: string[];
@@ -17,6 +18,7 @@ export const projects: Project[] = [
     shortDescription: "Tensor. HRM app for personnel control, scheduling, and leave management. Time tracking, 1C integration, shift registry, smart notifications.",
     description:
       "Saby (SBIS) — HRM (Human Resource Management). Application for personnel control, shift scheduling, and leave management within a leading Russian business ecosystem.",
+    websiteUrl: "https://saby.ru/",
     stack: [
       "TypeScript",
       "React",
@@ -40,7 +42,7 @@ export const projects: Project[] = [
       "Introduced a Smart Notifications mechanism in the time control system. The service notifies managers of tardiness and breaks so they can react quickly to deviations.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "/assets/images/saby-preview-image.png",
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
       "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80",
     ],
@@ -51,7 +53,8 @@ export const projects: Project[] = [
     title: "Systematic Consulting",
     shortDescription: "Digital solutions for government and corporate sectors. Architecture & CI/CD, SSO, GitLab microservice, PWA, DB migration, Module Federation, Storybook.",
     description:
-      "Project: Development of digital solutions for government and corporate sectors. Architecture, CI/CD, SSO, internal tools, PWA, and legacy migration.",
+      "Systematic Consulting is a leading provider of IT solutions and services with 25 years on the Russian market. Part of the NKK group, which since 2004 has developed its own IT products for Russian companies and serves government, finance, energy, telecom, industry, and retail. The project involved building digital solutions for government and corporate clients: architecture and CI/CD, SSO, internal tools, PWA, and legacy migration.",
+    websiteUrl: "https://systematica-consulting.ru/",
     stack: [
       "TypeScript",
       "React",
@@ -76,7 +79,7 @@ export const projects: Project[] = [
       "Built a UI component library with Storybook documentation. The solution became the corporate standard, unified design across internal applications, and sped up development.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+      "/assets/images/systematic-consulting-merged.png",
       "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80",
       "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80",
     ],
